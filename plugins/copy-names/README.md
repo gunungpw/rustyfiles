@@ -43,23 +43,6 @@ as a separate argument.
    run without changing the machine-wide policy. The label is yours to
    localize — only Program and Arguments must stay as shown.
 
-## Nushell instead of PowerShell
-
-If you use Nushell, the same plugin works with `copy-names.nu` in place of
-the PowerShell script. The hidden host (`run-hidden.vbs`) picks the engine
-from its first argument — `nu` for Nushell, anything else (including no
-engine argument, as older commands have) for PowerShell — so only the
-Arguments field changes; Program stays `wscript.exe`:
-
-```
-//B //Nologo "C:\path\to\run-hidden.vbs" nu {selection}
-```
-
-`nu.exe` is found on PATH, so Nushell must be installed and on PATH. Inside
-the script the clipboard is set through PowerShell's `Set-Clipboard` (the
-text travels in an environment variable): Nushell has no clipboard command,
-and Windows' `clip.exe` mangles non-ASCII names through the OEM codepage.
-
 ## Use
 
 Select one or more files/folders in the file list, then click **Copy names**
@@ -75,7 +58,7 @@ Select one or more files/folders in the file list, then click **Copy names**
 ## Run it by hand
 
 ```powershell
-.\copy-names.ps1 "C:\docs\a.txt" "C:\docs\b folder"
+wscript.exe //B //Nologo .\run-hidden.vbs "C:\docs\a.txt" "C:\docs\b folder"
 ```
 
 ## Uninstall
