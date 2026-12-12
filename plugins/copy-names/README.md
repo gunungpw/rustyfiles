@@ -18,8 +18,8 @@ as a separate argument.
 
 ## Install
 
-1. Keep this folder somewhere stable (the command below needs the script's
-   absolute path) — for example copy `plugins/copy-names` to
+1. Keep this folder (both files together) somewhere stable (the command
+   below needs the .vbs's absolute path) — for example copy `plugins/copy-names` to
    `%LOCALAPPDATA%\rustyfiles\plugins\copy-names\`.
 2. In rustyfiles, open Settings and search for **Custom commands**
    (`Özel komutlar`), then add a new command with exactly these fields:
@@ -27,17 +27,21 @@ as a separate argument.
    | Field | Value |
    |---|---|
    | Label | `Copy names` |
-   | Program | `powershell.exe` |
-   | Arguments | `-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\path\to\copy-names.ps1" {selection}` |
+   | Program | `wscript.exe` |
+   | Arguments | `//B //Nologo "C:\path\to\run-hidden.vbs" {selection}` |
    | Tooltip | `Copy selected names, one per line` |
    | In menu | off — turns it into a labeled toolbar button (on puts it in the toolbar's commands menu instead) |
 
-   Replace `C:\path\to\copy-names.ps1` with the real absolute path of the
-   script from step 1, keeping the quotes if the path has spaces.
-   `-ExecutionPolicy Bypass` lets this one script run without changing the
-   machine-wide policy; `-WindowStyle Hidden` keeps PowerShell's window from
-   flashing. The label is yours to localize — only Program and Arguments must
-   stay as shown.
+   Replace `C:\path\to\run-hidden.vbs` with the real absolute path from
+   step 1, keeping the quotes if the path has spaces. `run-hidden.vbs` starts
+   PowerShell hidden (`wscript.exe` itself has no console, and the child is
+   started with a hidden window style), so no terminal window appears when
+   the command runs — calling `powershell.exe` directly would flash one,
+   especially with Windows Terminal as the default terminal host. Keep the
+   two files together in the same folder; the .vbs finds `copy-names.ps1`
+   beside itself. `-ExecutionPolicy Bypass` (inside the .vbs) lets the script
+   run without changing the machine-wide policy. The label is yours to
+   localize — only Program and Arguments must stay as shown.
 
 ## Use
 

@@ -1,7 +1,8 @@
 # Copy the names of the selected files and folders as multiline text, so they
 # can be pasted into any other application (Notepad, Word, a chat, ...).
 #
-# Intended to be run by a rustyfiles quick command, which passes every selected
+# Intended to be run by a rustyfiles quick command through run-hidden.vbs
+# (wscript.exe, so no terminal window appears), which passes every selected
 # path as a separate argument ({selection}). It can also be run by hand:
 #   .\copy-names.ps1 "C:\docs\a.txt" "C:\docs\b folder"
 param(
